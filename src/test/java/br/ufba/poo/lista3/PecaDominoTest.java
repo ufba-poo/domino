@@ -20,11 +20,27 @@ public class PecaDominoTest {
     }
 
     @Test
+    public void testGetNumeros2() {
+        PecaDomino domino = new PecaDomino(947, -346);
+        List<Integer> expected = Arrays.asList(947, -346);
+        List<Integer> result = new ArrayList<Integer>(domino.getNumeros());
+        assertTrue(expected.equals(result));
+    }
+
+    @Test
     public void testPossuiNumero() {
         PecaDomino domino = new PecaDomino(5, 6);
         assertTrue(domino.possuiNumero(5));
         assertTrue(domino.possuiNumero(6));
         assertFalse(domino.possuiNumero(0));
+    }
+
+    @Test
+    public void testPossuiNumero2() {
+        PecaDomino domino = new PecaDomino(54, 64);
+        assertTrue(domino.possuiNumero(54));
+        assertTrue(domino.possuiNumero(64));
+        assertFalse(domino.possuiNumero(5));
     }
 
     @Test
@@ -39,6 +55,22 @@ public class PecaDominoTest {
         List<Integer> expected = Arrays.asList(5, 6);
         List<Integer> result = new ArrayList<Integer>(domino.getNumeros());
         assertEquals(expected, result);
+    }
+
+    @Test
+    public void testImutabilidade2() {
+        PecaDomino domino = new PecaDomino(51, 61);
+        Collection<Integer> numeros = domino.getNumeros();
+        try {
+            numeros.remove(61);
+            numeros.add(41);
+        } catch (Exception e) {
+        }
+        List<Integer> expected = Arrays.asList(51, 61);
+        List<Integer> result = new ArrayList<Integer>(domino.getNumeros());
+        assertTrue(expected.equals(result));
+        assertFalse(domino.possuiNumero(41));
+        assertTrue(domino.possuiNumero(61));
     }
 }
 
